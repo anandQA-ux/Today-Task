@@ -1,0 +1,19 @@
+{
+  "title": "MyDay Planner privacy policy",
+  "updated": "31 December 2026",
+  "developer": "[DEVELOPER NAME]",
+  "contact": "[CONTACT EMAIL]",
+  "sections": [
+    ["What we collect", "Nothing. The developer does not collect, receive, sell or share your personal data. There is no advertising and no analytics. The account you create is kept on your device only."],
+    ["What is stored on your device", "Tasks, appointments, account names and balances, the last four digits of accounts if you enter them, income, expenses, bills, donations, names of people you record lending or borrowing with, and your settings. This stays in the app's storage on your device and is not sent to the developer. It is not encrypted by the app."],
+    ["Your account", "To sign in, the app keeps your name, email address and a salted hash of your password and recovery code on your device. The password itself is not stored, and none of this is sent to the developer. Signing in limits who can open your records in the app; it does not encrypt them."],
+    ["Bank messages", "The app does not access your SMS inbox and asks for no SMS permission. If you paste a message yourself, it is read on your device to fill in a form. The message is not stored or sent anywhere; only the entry you choose to save is kept."],
+    ["Monthly summary email", "If you save an address, the app prepares a summary of your figures and opens it in your own email app. It is sent only if you press Send there, through your email provider. The developer does not receive it."],
+    ["Notifications", "Used only to remind you about items you entered, and only if you allow them."],
+    ["Files you create", "Exports (JSON or CSV) are saved where you choose. You are responsible for keeping them safe."],
+    ["Web hosting", "When the app is loaded from a web address, the hosting provider may keep ordinary server logs such as IP address and browser type. Your records are not part of those requests."],
+    ["Keeping and deleting data", "Data stays until you delete it. Delete items in the app, use Settings > Delete all data, use Settings > Delete account to remove your account and its records, or clear the app's storage or uninstall it to remove everything, including settings."],
+    ["Children", "The app is not directed at children under 13."],
+    ["Changes", "Changes to this policy are published here with a new date."]
+  ]
+}

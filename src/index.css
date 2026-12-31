@@ -1,0 +1,214 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+:root {
+  color-scheme: light;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --chart-grid: #e2e8f0;
+  --chart-text: #64748b;
+  --chart-surface: #ffffff;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --chart-grid: #273449;
+  --chart-text: #94a3b8;
+  --chart-surface: #0f172a;
+}
+
+/* A phone app at every width: the responsive variants are switched off. */
+@theme {
+  --breakpoint-sm: initial;
+  --breakpoint-md: initial;
+  --breakpoint-lg: initial;
+  --breakpoint-xl: initial;
+  --breakpoint-2xl: initial;
+}
+
+html { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+
+/* The app's column. On a wide screen it sits in the middle like a phone. */
+.app-frame { max-width: 30rem; min-height: 100dvh; margin-inline: auto; }
+.tab-bar { left: 50%; translate: -50% 0; width: 100%; max-width: 30rem; }
+.fab { right: max(1rem, calc(50vw - 14rem)); bottom: calc(5.25rem + env(safe-area-inset-bottom)); }
+
+/* A row that swipes sideways instead of wrapping. */
+.chips { display: flex; gap: 0.5rem; overflow-x: auto; scrollbar-width: none; padding-block: 2px; }
+.chips > * { flex: none; }
+
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.tiles > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+.sheet {
+  position: fixed;
+  inset: auto 0 0 0;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 30rem;
+  border: 0;
+  border-radius: 1.75rem 1.75rem 0 0;
+  color: inherit;
+  background: #fff;
+  box-shadow: 0 -8px 40px rgb(15 23 42 / 0.25);
+  animation: sheet-up 0.22s ease-out;
+}
+.sheet::backdrop { background: rgb(2 6 23 / 0.55); }
+[data-theme='dark'] .sheet { background: #0f172a; }
+@keyframes sheet-up { from { transform: translateY(100%); } }
+
+body {
+  @apply bg-slate-200 text-slate-900 antialiased dark:bg-black dark:text-slate-100;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+
+.input {
+  @apply min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-base outline-none transition
+    focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 dark:border-slate-700 dark:bg-slate-900;
+}
+
+/* Calendar */
+.ev-appt { --c: #6366f1; }
+.ev-high { --c: #f43f5e; }
+.ev-medium { --c: #f59e0b; }
+.ev-low { --c: #14b8a6; }
+.ev-done { --c: #94a3b8; }
+
+.legend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--c) 14%, transparent);
+}
+.legend-chip::before { content: ''; width: 0.5rem; height: 0.5rem; border-radius: 999px; background: var(--c); }
+
+.fc {
+  --fc-border-color: #e9edf5;
+  --fc-page-bg-color: #ffffff;
+  --fc-neutral-bg-color: #f8fafc;
+  --fc-today-bg-color: rgb(99 102 241 / 0.07);
+  --fc-now-indicator-color: #f43f5e;
+  --fc-list-event-hover-bg-color: #f1f5f9;
+  font-size: 0.875rem;
+}
+[data-theme='dark'] .fc {
+  --fc-border-color: #1f2a3f;
+  --fc-page-bg-color: #0f172a;
+  --fc-neutral-bg-color: #152036;
+  --fc-today-bg-color: rgb(129 140 248 / 0.12);
+  --fc-list-event-hover-bg-color: #1e293b;
+}
+
+/* Toolbar: title plus pill-shaped controls */
+.fc .fc-toolbar { flex-wrap: wrap; gap: 0.75rem; }
+.fc .fc-toolbar-title { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; }
+.fc .fc-button-group {
+  gap: 2px;
+  padding: 3px;
+  border-radius: 0.75rem;
+  background: var(--fc-neutral-bg-color);
+  border: 1px solid var(--fc-border-color);
+}
+.fc .fc-button-primary,
+.fc .fc-button-primary:disabled {
+  background: transparent;
+  border: 0;
+  border-radius: 0.55rem !important;
+  color: inherit;
+  font-weight: 600;
+  padding: 0.35rem 0.8rem;
+  box-shadow: none !important;
+  text-transform: none;
+}
+.fc .fc-button-primary:not(:disabled):hover { background: rgb(99 102 241 / 0.14); color: inherit; }
+.fc .fc-button-primary:not(:disabled).fc-button-active {
+  background: linear-gradient(135deg, #6366f1, #7c3aed);
+  color: #fff;
+}
+.fc .fc-button-primary:focus-visible { outline: 2px solid #6366f1; }
+.fc .fc-today-button { border: 1px solid var(--fc-border-color) !important; }
+
+/* Grid */
+.fc .fc-scrollgrid { border-radius: 0.9rem; overflow: hidden; border: 1px solid var(--fc-border-color); }
+.fc .fc-scrollgrid-section > * { border-right-width: 0; }
+.fc .fc-col-header-cell { background: var(--fc-neutral-bg-color); }
+.fc .fc-col-header-cell-cushion {
+  padding: 0.65rem 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--chart-text);
+}
+.fc .fc-daygrid-day { cursor: pointer; transition: background-color 0.15s; }
+.fc .fc-daygrid-day:hover { background: rgb(99 102 241 / 0.06); }
+.fc .fc-day-sat, .fc .fc-day-sun { background-color: color-mix(in srgb, var(--fc-neutral-bg-color) 55%, transparent); }
+.fc .fc-daygrid-day-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.85rem;
+  height: 1.85rem;
+  margin: 0.25rem;
+  padding: 0;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.fc .fc-day-today .fc-daygrid-day-number {
+  background: linear-gradient(135deg, #6366f1, #7c3aed);
+  color: #fff;
+  box-shadow: 0 3px 8px rgb(99 102 241 / 0.4);
+}
+.fc .fc-timegrid-slot { height: 2.6rem; }
+.fc .fc-timegrid-slot-label-cushion, .fc .fc-timegrid-axis-cushion { font-size: 0.72rem; color: var(--chart-text); }
+
+/* Events: tinted cards with a coloured edge */
+.fc .ev.fc-event:not(.fc-list-event) {
+  background: color-mix(in srgb, var(--c) 17%, var(--fc-page-bg-color));
+  border: 0;
+  border-left: 3px solid var(--c);
+  border-radius: 0.45rem;
+  color: inherit;
+  cursor: pointer;
+  font-weight: 500;
+  box-shadow: none;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.fc .ev.fc-event:not(.fc-list-event):hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgb(15 23 42 / 0.18); }
+.fc .ev .fc-event-main { color: inherit; padding: 0.1rem 0.3rem; }
+.fc .fc-dayGridMonth-view .fc-daygrid-event { margin-inline: 4px !important; }
+.fc .fc-dayGridMonth-view .fc-daygrid-event .fc-event-time { font-weight: 700; }
+.fc .ev-done { opacity: 0.6; }
+.fc .ev-done .fc-event-title, .fc .ev-done .fc-list-event-title { text-decoration: line-through; }
+.fc .fc-daygrid-more-link { font-size: 0.75rem; font-weight: 700; color: #6366f1; margin-inline: 6px; }
+.fc .fc-popover { border-radius: 0.75rem; overflow: hidden; box-shadow: 0 12px 32px rgb(15 23 42 / 0.25); }
+
+/* Agenda */
+.fc .fc-list { border-radius: 0.9rem; overflow: hidden; }
+.fc .fc-list-event { cursor: pointer; }
+.fc .fc-list-event-dot { border-color: var(--c); border-width: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+@media print {
+  nav { display: none !important; }
+  body { background: #fff; }
+  .app-frame { max-width: none; }
+  section { break-inside: avoid; }
+}
+
+/* Calendar toolbar sized for a narrow screen */
+.fc .fc-toolbar { justify-content: center; gap: 0.5rem; }
+.fc .fc-toolbar-title { font-size: 1.05rem; }
+
+/* A month cell is too narrow for titles: show coloured bars, and tap the day for details. */
+.fc .fc-dayGridMonth-view .fc-daygrid-event { height: 6px; overflow: hidden; margin-inline: 6px !important; }
+.fc .fc-dayGridMonth-view .fc-daygrid-event.ev.fc-event { background: var(--c); border: 0; border-radius: 999px; }
+.fc .fc-dayGridMonth-view .fc-daygrid-event > * { visibility: hidden; }
+.fc .fc-daygrid-day-number { margin-inline: auto; }
+.fc .fc-daygrid-day-top { justify-content: center; }
